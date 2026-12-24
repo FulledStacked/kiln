@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiln — A tiny local database for web apps</title>
+  <meta name="description" content="A tiny local database for web apps. A small wrapper around IndexedDB with a JSON-shaped API." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">Kiln</span>
+      </a>
+      <nav class="nav">
+        <a href="https://github.com/FulledStacked/kiln" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Understory Studio · Project 05</p>
+      <h1>IndexedDB,<br />but calm.</h1>
+      <p class="lede">
+        A tiny local database for web apps. A small wrapper around IndexedDB
+        with a JSON-shaped API. No dependencies, no build step.
+      </p>
+    </section>
+
+    <section class="demo">
+      <h2 class="section-label">Live demo — Ideas collection</h2>
+      <form id="idea-form" class="idea-form">
+        <input id="idea-text" type="text" placeholder="Write an idea…" required />
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+      <ul id="idea-list" class="idea-list"></ul>
+      <div class="demo-actions">
+        <button id="refresh-btn" class="btn-ghost">Refresh</button>
+        <button id="clear-btn" class="btn-danger">Clear all</button>
+      </div>
+      <p class="muted">
+        Everything is stored in your browser's IndexedDB via <code>Kiln</code>.
+        Reload the page — your ideas stay.
+      </p>
+    </section>
+
+    <section class="usage">
+      <h2 class="section-label">Use it in your app</h2>
+      <pre><code>const db = await Kiln.open("my-app");
+const ideas = db.collection("ideas");
+
+await ideas.put({ id: "1", text: "Hello" });
+const all = await ideas.all();
+await ideas.delete("1");</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© <span id="year"></span> <a href="https://FulledStacked.github.io/understory" style="color:inherit">Understory Studio</a> · Kiln is part of the Understory family</p>
+      <p class="small">Small software, quietly made.</p>
+    </div>
+  </footer>
+
+  <script src="kiln.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
